@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR LOADS HERE -->
+    <div id="navbar"></div>
+
+    <script>
+        fetch("components/navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("navbar").innerHTML = data;
+            });
+    </script>
+
+    <h2>Finance Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Income</h3>
+            <p id="incomeAmount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Expense</h3>
+            <p id="expenseAmount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Balance</h3>
+            <p id="balanceAmount">0</p>
+        </div>
+    </div>
+
+    <h3>Add Income</h3>
+    <input id="incomeInput" placeholder="Amount" type="number">
+    <button onclick="addIncome()">Add</button>
+
+    <h3>Add Expense</h3>
+    <input id="expenseTitle" placeholder="Title">
+    <input id="expenseInput" placeholder="Amount" type="number">
+    <button onclick="addExpense()">Add</button>
+
+    <h3>Expenses List</h3>
+    <ul id="expenseList"></ul>
+
+    <canvas id="expenseChart" width="400" height="200"></canvas>
+
+    <script src="data/storage.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

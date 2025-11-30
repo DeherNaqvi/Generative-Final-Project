@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <script>
+        fetch("components/navbar.html")
+            .then(res => res.text())
+            .then(data => document.getElementById("navbar").innerHTML = data);
+    </script>
+
+    <h2>Finance Reports</h2>
+
+    <div class="report-container">
+        <h3>Monthly Spending Chart</h3>
+        <canvas id="monthlyChart"></canvas>
+    </div>
+
+    <script>
+        // Load expenses
+        let exp = JSON.parse(localStorage.getItem("expenses")) || [];
+
+        // Group by title
+        let labels = exp.map(e => e.title);
+        let values = exp.map(e => e.amount);
+
+        new Chart(document.getElementById("monthlyChart"), {
+            type: "bar",
+            data: {
+                labels,
+                datasets: [{
+                    label: "Amount (Rs)",
+                    data: values
+                }]
+            }
+        });
+    </script>
+
+</body>
+</html>

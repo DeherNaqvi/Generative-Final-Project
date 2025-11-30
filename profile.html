@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <script>
+        fetch("components/navbar.html")
+            .then(res => res.text())
+            .then(data => document.getElementById("navbar").innerHTML = data);
+    </script>
+
+    <h2>User Profile</h2>
+
+    <div class="profile-box">
+        <img src="assets/profile.png" class="profile-img">
+
+        <h3 id="username">Your Name</h3>
+        <p>Email: <span id="email">your@email.com</span></p>
+
+        <button onclick="editProfile()">Edit Profile</button>
+    </div>
+
+    <script>
+        function editProfile() {
+            let name = prompt("Enter your name:");
+            let email = prompt("Enter your email:");
+
+            if (name) localStorage.setItem("username", name);
+            if (email) localStorage.setItem("email", email);
+
+            loadProfile();
+        }
+
+        function loadProfile() {
+            document.getElementById("username").textContent =
+                localStorage.getItem("username") || "Deher Zainab";
+
+            document.getElementById("email").textContent =
+                localStorage.getItem("email") || "dehernaqvi@email.com";
+        }
+
+        loadProfile();
+    </script>
+
+</body>
+</html>
